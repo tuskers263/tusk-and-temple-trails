@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tusk & Temple Trails | Polonnaruwa Tours, Safaris & Stays</title>
-  <meta name="description" content="Explore Polonnaruwa, Sri Lanka with trusted transport, Minneriya & Kaudulla wildlife safaris, comfortable rooms, seasonal guides, and travel essentials." />
+  <meta name="description" content="Explore Polonnaruwa, Sri Lanka with trusted transport, Minneriya & Kaudulla wildlife safaris, comfortable rooms, custom trip builder, and travel essentials." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -193,12 +193,12 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+      <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-600">
         <a href="#services" class="hover:text-emerald-700 transition">Services</a>
+        <a href="#customize" class="text-emerald-700 font-bold hover:text-emerald-800 transition">Customize Trip</a>
         <a href="#seasons" class="hover:text-emerald-700 transition">Seasons</a>
         <a href="#destinations" class="hover:text-emerald-700 transition">Destinations</a>
         <a href="#packages" class="hover:text-emerald-700 transition">Packages</a>
-        <a href="#essentials" class="hover:text-emerald-700 transition">Essentials</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
@@ -207,9 +207,9 @@
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
           <span class="hidden sm:inline">Facebook</span>
         </a>
-        <button onclick="openBooking('General Polonnaruwa Inquiry')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition">
-          Book Now
-        </button>
+        <a href="#customize" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition">
+          Customize Trip
+        </a>
         <button id="menuBtn" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
@@ -219,6 +219,7 @@
     <!-- Mobile Menu -->
     <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-2 text-sm font-semibold">
       <a href="#services" class="block py-1.5 text-slate-700">Services</a>
+      <a href="#customize" class="block py-1.5 text-emerald-700 font-bold">Customize Your Trip</a>
       <a href="#seasons" class="block py-1.5 text-slate-700">Seasonal Guide</a>
       <a href="#destinations" class="block py-1.5 text-slate-700">Places We Visit</a>
       <a href="#packages" class="block py-1.5 text-slate-700">Packages</a>
@@ -229,13 +230,9 @@
   <!-- Hero Section with 5-Second Auto Slideshow (Real Sri Lanka Photos) -->
   <section class="relative overflow-hidden text-white py-20 sm:py-28 px-4 min-h-[560px] flex items-center">
     <div id="heroSlides">
-      <!-- Slide 1: Polonnaruwa Ancient Ruins (Sri Lanka) -->
       <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&fit=crop&w=1920&q=80');"></div>
-      <!-- Slide 2: Minneriya Elephants (Sri Lanka) -->
       <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1619120238346-978e07731e77?auto=format&fit=crop&w=1920&q=80');"></div>
-      <!-- Slide 3: Sigiriya Lion Rock (Sri Lanka) -->
       <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1612862862126-865765df2ded?auto=format&fit=crop&w=1920&q=80');"></div>
-      <!-- Slide 4: Sri Lanka Ancient Tank & Greenery -->
       <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1920&q=80');"></div>
     </div>
     <div class="absolute inset-0 bg-gradient-to-b from-slate-950/65 via-slate-900/60 to-slate-950/90"></div>
@@ -252,9 +249,9 @@
       </p>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-        <button onclick="openBooking('Custom Polonnaruwa Trip')" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition">
-          Plan My Trip on WhatsApp
-        </button>
+        <a href="#customize" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition">
+          Customize My Trip →
+        </a>
         <a href="https://www.facebook.com/share/1Q3cEQKKhN/" target="_blank" rel="noopener noreferrer"
            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#1877F2]/90 hover:bg-[#1877F2] text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg transition">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
@@ -326,482 +323,38 @@
     </div>
   </section>
 
-  <!-- Interactive Seasonal Experience Section -->
-  <section id="seasons" class="relative overflow-hidden py-16 sm:py-20 px-4 sm:px-6 transition-colors duration-700 bg-gradient-to-br from-amber-950 via-stone-900 to-emerald-950 text-white">
-    <div id="seasonParticles" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
-
-    <div class="relative z-10 max-w-6xl mx-auto">
+  <!-- NEW: Custom Trip Builder Section -->
+  <section id="customize" class="bg-emerald-50/70 border-y border-emerald-200/80 py-16 sm:py-20 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Seasonal Travel Guide</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold mt-2 mb-3">Polonnaruwa Through the Seasons</h2>
-        <p class="text-slate-300 text-sm sm:text-base">Switch seasons below to see what makes each time of year magical in Sri Lanka’s Cultural Triangle.</p>
+        <span class="inline-block bg-emerald-700 text-white text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-3">
+          Tailor-Made Sri Lanka Itinerary
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-2">Customize Your Polonnaruwa Trip</h2>
+        <p class="text-slate-600 text-sm sm:text-base">Tick everything you need below—safaris, transport, rooms, or essentials—and send your custom plan directly to our WhatsApp desk for an instant quote.</p>
       </div>
 
-      <div class="flex flex-wrap justify-center gap-3 mb-10">
-        <button onclick="setSeason('gathering')" id="tab-gathering" class="season-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 shadow-lg transition">
-          ☀️ Dry & Elephant Gathering (May – Sep)
-        </button>
-        <button onclick="setSeason('cultural')" id="tab-cultural" class="season-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition">
-          🏛️ Cultural & Breeze Season (Dec – Apr)
-        </button>
-        <button onclick="setSeason('monsoon')" id="tab-monsoon" class="season-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition">
-          🌧️ Emerald Lakes & Rain Season (Oct – Nov)
-        </button>
-      </div>
-
-      <div id="seasonCard" class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-7 space-y-4">
-          <div class="inline-flex items-center gap-2 bg-amber-400/20 text-amber-200 text-xs font-bold px-3 py-1 rounded-full" id="seasonBadge">
-            Peak Wildlife Season • Sunny & Dry (28°C – 34°C)
-          </div>
-          <h3 class="text-2xl sm:text-3xl font-extrabold" id="seasonTitle">The Great Elephant Gathering at Minneriya & Kaudulla</h3>
-          <p class="text-slate-200 text-sm sm:text-base leading-relaxed" id="seasonDesc">
-            As dry-zone waters recede, 300+ wild Sri Lankan elephants gather on the open grasslands of Minneriya and Kaudulla—one of Asia’s greatest wildlife spectacles.
-          </p>
-          <ul class="space-y-2 text-sm text-amber-100" id="seasonHighlights">
-            <li>✓ Prime afternoon 4x4 jeep safaris (2:30 PM – 6:00 PM)</li>
-            <li>✓ Golden sunset views over Parakrama Samudraya</li>
-            <li>✓ Clear skies for Sigiriya & Pidurangala climbs</li>
-          </ul>
-          <div class="pt-2">
-            <button onclick="bookCurrentSeason()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-6 py-3 rounded-xl text-sm transition">
-              Book This Season’s Experience →
-            </button>
-          </div>
-        </div>
-        <div class="md:col-span-5">
-          <img id="seasonImg" src="https://images.unsplash.com/photo-1619120238346-978e07731e77?auto=format&fit=crop&w=900&q=80" alt="Sri Lanka Seasonal Highlight" class="w-full h-64 sm:h-72 object-cover rounded-2xl shadow-xl border border-white/20">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Destinations / Places Our Agency Covers (Real Sri Lanka Photos) -->
-  <section id="destinations" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-    <div class="text-center max-w-2xl mx-auto mb-12">
-      <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Where We Take You</span>
-      <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1 mb-3">Iconic Places We Explore Together</h2>
-      <p class="text-slate-600 text-sm sm:text-base">Every tour includes local storytelling, flexible stops, and door-to-door transport from your Polonnaruwa stay.</p>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-6">
-      <!-- Place 1: Polonnaruwa Ancient City -->
-      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col sm:flex-row">
-        <img src="https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&fit=crop&w=700&q=80" alt="Polonnaruwa Ancient City Sri Lanka" class="sm:w-48 h-48 sm:h-auto object-cover">
-        <div class="p-5 flex flex-col justify-between">
-          <div>
-            <span class="text-[11px] font-bold uppercase text-emerald-700">UNESCO World Heritage • 5 Mins Away</span>
-            <h3 class="text-lg font-bold text-slate-900 mt-1">Polonnaruwa Ancient City & Gal Vihara</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              Cycle or ride through 12th-century royal palaces, the Sacred Quadrangle (Vatadage), Rankoth Vehera, and the famous rock-carved Buddha statues of Gal Vihara.
-            </p>
-          </div>
-          <button onclick="openBooking('Guided Polonnaruwa Ancient City Tour')" class="mt-4 self-start text-xs font-bold text-emerald-700 hover:text-emerald-900">
-            Arrange Tour & Bicycle/Tuk-Tuk →
-          </button>
-        </div>
-      </div>
-
-      <!-- Place 2: Minneriya & Kaudulla Elephants (Sri Lanka) -->
-      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col sm:flex-row">
-        <img src="https://images.unsplash.com/photo-1619120238346-978e07731e77?auto=format&fit=crop&w=700&q=80" alt="Minneriya Elephants Sri Lanka" class="sm:w-48 h-48 sm:h-auto object-cover">
-        <div class="p-5 flex flex-col justify-between">
-          <div>
-            <span class="text-[11px] font-bold uppercase text-amber-700">Wildlife Safari • 25–35 Mins Away</span>
-            <h3 class="text-lg font-bold text-slate-900 mt-1">Minneriya & Kaudulla National Parks</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              Spot massive Sri Lankan elephant herds, spotted deer, peacocks, crocodiles, and endemic birds on a private 4x4 safari jeep tailored to where herds are active.
-            </p>
-          </div>
-          <button onclick="openBooking('Minneriya / Kaudulla 4x4 Jeep Safari')" class="mt-4 self-start text-xs font-bold text-emerald-700 hover:text-emerald-900">
-            Book Private Jeep Safari →
-          </button>
-        </div>
-      </div>
-
-      <!-- Place 3: Sigiriya Lion Rock (Sri Lanka) -->
-      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col sm:flex-row">
-        <img src="https://images.unsplash.com/photo-1612862862126-865765df2ded?auto=format&fit=crop&w=700&q=80" alt="Sigiriya Lion Rock Sri Lanka" class="sm:w-48 h-48 sm:h-auto object-cover">
-        <div class="p-5 flex flex-col justify-between">
-          <div>
-            <span class="text-[11px] font-bold uppercase text-sky-700">Day Excursion • 55 Mins Away</span>
-            <h3 class="text-lg font-bold text-slate-900 mt-1">Sigiriya Lion Rock & Pidurangala</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              Early-morning sunrise transfers from Polonnaruwa to climb Sigiriya Fortress or Pidurangala Rock, plus optional Dambulla Cave Temple stop on the way.
-            </p>
-          </div>
-          <button onclick="openBooking('Sigiriya & Pidurangala Day Transfer')" class="mt-4 self-start text-xs font-bold text-emerald-700 hover:text-emerald-900">
-            Book Day Trip Transport →
-          </button>
-        </div>
-      </div>
-
-      <!-- Place 4: Parakrama Samudraya & Village Trails (Sri Lanka) -->
-      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col sm:flex-row">
-        <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=700&q=80" alt="Parakrama Samudraya & Sri Lanka Greenery" class="sm:w-48 h-48 sm:h-auto object-cover">
-        <div class="p-5 flex flex-col justify-between">
-          <div>
-            <span class="text-[11px] font-bold uppercase text-purple-700">Local Hidden Gem • Polonnaruwa</span>
-            <h3 class="text-lg font-bold text-slate-900 mt-1">Parakrama Samudraya & Village Trails</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              Evening lakeside walks along King Parakramabahu’s 12th-century reservoir, paddy field cycling paths, and authentic Sri Lankan village home-cooked lunches.
-            </p>
-          </div>
-          <button onclick="openBooking('Parakrama Samudraya & Village Experience')" class="mt-4 self-start text-xs font-bold text-emerald-700 hover:text-emerald-900">
-            Explore Local Village Tour →
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Popular Packages with Filter -->
-  <section id="packages" class="bg-white border-y border-slate-200 py-16 sm:py-20 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <form onsubmit="sendCustomTrip(event)" class="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-10 space-y-8">
+        <!-- Step 1: Select Activities & Services -->
         <div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">Popular Polonnaruwa Packages</h2>
-          <p class="text-slate-600 text-sm sm:text-base mt-1">Filter by activity type and reserve instantly via WhatsApp.</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="filterPackages('all', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white">All</button>
-          <button onclick="filterPackages('safari', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Safaris</button>
-          <button onclick="filterPackages('tour', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">City & Transfers</button>
-          <button onclick="filterPackages('stay', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Rooms</button>
-        </div>
-      </div>
+          <label class="block text-sm font-extrabold text-slate-900 uppercase tracking-wide mb-3">
+            1. Choose Services & Experiences (Select all that apply)
+          </label>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-500 cursor-pointer transition bg-slate-50/60">
+              <input type="checkbox" name="tripItem" value="Minneriya / Kaudulla 4x4 Jeep Safari" checked class="mt-1 w-4 h-4 accent-emerald-700">
+              <div>
+                <span class="font-bold text-sm text-slate-900 block">🐘 Wildlife Jeep Safari</span>
+                <span class="text-xs text-slate-500">Minneriya, Kaudulla or Wasgamuwa</span>
+              </div>
+            </label>
 
-      <div class="grid md:grid-cols-3 gap-6" id="packageGrid">
-        <!-- Card 1: Minneriya Elephant Safari -->
-        <div class="pkg-card rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col justify-between" data-category="safari">
-          <div>
-            <img src="https://images.unsplash.com/photo-1619120238346-978e07731e77?auto=format&fit=crop&w=800&q=80" alt="Minneriya Elephant Safari Sri Lanka" class="w-full h-48 object-cover">
-            <div class="p-6">
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-1 rounded-md">Half-Day Safari</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-3 mb-2">Minneriya / Kaudulla Elephant Safari</h3>
-              <p class="text-sm text-slate-600 mb-4">Private 4x4 safari jeep, Polonnaruwa hotel pickup, binoculars, and bottled water included.</p>
-            </div>
-          </div>
-          <div class="px-6 pb-6 pt-3 border-t border-slate-200/80 flex items-center justify-between">
-            <div>
-              <span class="text-xs text-slate-500 block">Starting from</span>
-              <span class="text-lg font-extrabold text-slate-900">$45 <span class="text-xs font-normal text-slate-500">/ jeep</span></span>
-            </div>
-            <button onclick="openBooking('Minneriya / Kaudulla Safari ($45/jeep)')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">Book Now</button>
-          </div>
-        </div>
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-500 cursor-pointer transition bg-slate-50/60">
+              <input type="checkbox" name="tripItem" value="Polonnaruwa Ancient City Guided Tour" checked class="mt-1 w-4 h-4 accent-emerald-700">
+              <div>
+                <span class="font-bold text-sm text-slate-900 block">🏛️ Polonnaruwa Ancient City</span>
+                <span class="text-xs text-slate-500">Gal Vihara, Royal Palace & Ruins</span>
+              </div>
+            </label>
 
-        <!-- Card 2: Polonnaruwa & Sigiriya Tour -->
-        <div class="pkg-card rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col justify-between" data-category="tour">
-          <div>
-            <img src="https://images.unsplash.com/photo-1612862862126-865765df2ded?auto=format&fit=crop&w=800&q=80" alt="Polonnaruwa and Sigiriya Tour Sri Lanka" class="w-full h-48 object-cover">
-            <div class="p-6">
-              <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-1 rounded-md">Heritage & Transport</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-3 mb-2">Ancient City Tuk-Tuk / Car Tour + Sigiriya</h3>
-              <p class="text-sm text-slate-600 mb-4">Full-day flexible transport covering Gal Vihara, Royal Palace, and optional Sigiriya Lion Rock transfer.</p>
-            </div>
-          </div>
-          <div class="px-6 pb-6 pt-3 border-t border-slate-200/80 flex items-center justify-between">
-            <div>
-              <span class="text-xs text-slate-500 block">Starting from</span>
-              <span class="text-lg font-extrabold text-slate-900">$25 <span class="text-xs font-normal text-slate-500">/ day</span></span>
-            </div>
-            <button onclick="openBooking('Ancient City & Sigiriya Transport ($25/day)')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">Book Now</button>
-          </div>
-        </div>
-
-        <!-- Card 3: Polonnaruwa Garden Stay -->
-        <div class="pkg-card rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col justify-between" data-category="stay">
-          <div>
-            <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=800&q=80" alt="Polonnaruwa Tropical Stay Sri Lanka" class="w-full h-48 object-cover">
-            <div class="p-6">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-md">Room & Breakfast</span>
-              <h3 class="text-lg font-bold text-slate-900 mt-3 mb-2">Lakeview Garden A/C Double Room</h3>
-              <p class="text-sm text-slate-600 mb-4">5 mins from Polonnaruwa Ancient City. Includes free bicycles, Wi-Fi, and traditional Sri Lankan breakfast.</p>
-            </div>
-          </div>
-          <div class="px-6 pb-6 pt-3 border-t border-slate-200/80 flex items-center justify-between">
-            <div>
-              <span class="text-xs text-slate-500 block">Starting from</span>
-              <span class="text-lg font-extrabold text-slate-900">$30 <span class="text-xs font-normal text-slate-500">/ night</span></span>
-            </div>
-            <button onclick="openBooking('Lakeview Garden A/C Room ($30/night)')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">Book Now</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Travel Essentials -->
-  <section id="essentials" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-    <div class="bg-emerald-900 text-white rounded-3xl p-8 sm:p-12 grid md:grid-cols-2 gap-8 items-center">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-emerald-300">Ready Upon Arrival</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold mt-2 mb-4">Polonnaruwa Travel Essentials</h2>
-        <p class="text-emerald-100 text-sm sm:text-base leading-relaxed mb-6">
-          Need bicycles, a local tourist SIM, or white temple attire before visiting the ruins? We deliver straight to your stay.
-        </p>
-        <button onclick="openBooking('Travel Essentials Bundle')" class="bg-white text-emerald-950 hover:bg-emerald-50 font-bold px-6 py-3 rounded-xl text-sm transition">
-          Order Essentials Now
-        </button>
-      </div>
-      <div class="grid grid-cols-2 gap-3.5 text-sm">
-        <div class="bg-white/10 border border-white/15 rounded-xl p-4">🚲 Mountain Bicycles</div>
-        <div class="bg-white/10 border border-white/15 rounded-xl p-4">📶 Dialog / Mobitel SIMs</div>
-        <div class="bg-white/10 border border-white/15 rounded-xl p-4">🧣 White Temple Sarongs</div>
-        <div class="bg-white/10 border border-white/15 rounded-xl p-4">🦟 Mosquito Repellent & SPF</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer id="contact" class="bg-slate-900 text-slate-300 py-12 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between gap-8">
-      <div>
-        <h3 class="text-white font-extrabold text-lg">Tusk & Temple Trails</h3>
-        <p class="text-sm text-slate-400 mt-1 max-w-sm">New Town / Kaduruwela Road, Polonnaruwa, North Central Province, Sri Lanka.</p>
-        <div class="mt-4">
-          <a href="https://www.facebook.com/share/1Q3cEQKKhN/" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2 bg-[#1877F2] hover:bg-[#166FE5] text-white text-xs font-bold px-4 py-2 rounded-xl transition">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-            Connect on Facebook
-          </a>
-        </div>
-      </div>
-      <div class="text-sm space-y-1.5">
-        <p class="text-white font-bold">24/7 Traveler Desk</p>
-        <p>WhatsApp / Call: <span class="text-emerald-400 font-semibold">+94 77 000 0000</span></p>
-        <p>Email: hello@tuskandtempletrails.lk</p>
-      </div>
-    </div>
-    <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-slate-800 text-xs text-slate-500 flex flex-col sm:flex-row gap-2 justify-between">
-      <span>© 2026 Tusk & Temple Trails Polonnaruwa.</span>
-      <span>Transport • Wildlife Safaris • Rooms • Travel Essentials</span>
-    </div>
-  </footer>
-
-  <!-- Instant WhatsApp Booking Modal -->
-  <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-extrabold text-slate-900">Quick WhatsApp Booking</h3>
-        <button onclick="closeBooking()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
-      </div>
-      <form onsubmit="sendWhatsApp(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Selected Service</label>
-          <input id="serviceInput" type="text" readonly class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Your Name</label>
-          <input id="nameInput" type="text" required placeholder="e.g. Alex Fernando" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-600">
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Date</label>
-            <input id="dateInput" type="date" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-600">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Guests</label>
-            <input id="guestsInput" type="number" min="1" value="2" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-600">
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Pickup / Notes (Optional)</label>
-          <input id="notesInput" type="text" placeholder="Hotel name, flight time, or custom request" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-600">
-        </div>
-        <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-sm transition">
-          Send Booking via WhatsApp →
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    const WHATSAPP_NUMBER = "94770000000";
-
-    document.getElementById("menuBtn").addEventListener("click", () => {
-      document.getElementById("mobileMenu").classList.toggle("hidden");
-    });
-
-    // Snowfall Generator
-    (function initSnowfall() {
-      const snowLayer = document.getElementById("snowLayer");
-      for (let i = 0; i < 36; i++) {
-        const flake = document.createElement("span");
-        flake.className = "snowflake";
-        const size = (3 + Math.random() * 5).toFixed(1) + "px";
-        flake.style.width = size;
-        flake.style.height = size;
-        flake.style.left = (Math.random() * 100).toFixed(2) + "%";
-        flake.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
-        flake.style.animationDuration = (6 + Math.random() * 8).toFixed(2) + "s";
-        flake.style.animationDelay = (-Math.random() * 10).toFixed(2) + "s";
-        snowLayer.appendChild(flake);
-      }
-    })();
-
-    function santaGreeting() {
-      alert("🎅 Ho Ho Ho! Delivering holiday gifts & Polonnaruwa adventures from Tusk & Temple Trails!");
-    }
-
-    // Hero 5-Second Auto Slideshow
-    const slides = document.querySelectorAll(".hero-slide");
-    const dots = document.querySelectorAll(".slide-dot");
-    const captions = [
-      "Ancient Kingdom of Polonnaruwa • Sri Lanka",
-      "Minneriya & Kaudulla 4x4 Elephant Safaris",
-      "Sigiriya Lion Rock & Cultural Triangle Tours",
-      "Lush Paddy Trails & Parakrama Samudraya"
-    ];
-    let currentSlide = 0;
-
-    function goToSlide(index) {
-      slides[currentSlide].classList.remove("active");
-      dots[currentSlide].classList.remove("w-6", "bg-emerald-400");
-      dots[currentSlide].classList.add("w-2", "bg-white/40");
-      currentSlide = index;
-      slides[currentSlide].classList.add("active");
-      dots[currentSlide].classList.remove("w-2", "bg-white/40");
-      dots[currentSlide].classList.add("w-6", "bg-emerald-400");
-      document.getElementById("slideCaption").textContent = captions[currentSlide];
-    }
-
-    setInterval(() => {
-      goToSlide((currentSlide + 1) % slides.length);
-    }, 5000);
-
-    // Seasonal Guide (Real Sri Lanka Images)
-    const seasonData = {
-      gathering: {
-        bg: "from-amber-950 via-stone-900 to-emerald-950",
-        badge: "Peak Wildlife Season • Sunny & Dry (28°C – 34°C)",
-        title: "The Great Elephant Gathering at Minneriya & Kaudulla",
-        desc: "As dry-zone waters recede, 300+ wild Sri Lankan elephants gather on the open grasslands of Minneriya and Kaudulla—one of Asia’s greatest wildlife spectacles.",
-        highlights: [
-          "✓ Prime afternoon 4x4 jeep safaris (2:30 PM – 6:00 PM)",
-          "✓ Golden sunset views over Parakrama Samudraya",
-          "✓ Clear skies for Sigiriya & Pidurangala climbs"
-        ],
-        img: "https://images.unsplash.com/photo-1619120238346-978e07731e77?auto=format&fit=crop&w=900&q=80",
-        particle: "particle-sun",
-        booking: "Dry Season Minneriya Elephant Gathering Safari"
-      },
-      cultural: {
-        bg: "from-emerald-950 via-teal-950 to-slate-900",
-        badge: "Cultural & Breeze Season • Pleasant (24°C – 30°C)",
-        title: "Cycling the Ancient Ruins & Temple Heritage",
-        desc: "Cooler morning breezes make December to April ideal for cycling through Polonnaruwa’s 12th-century stone temples, Gal Vihara, and lush paddy fields.",
-        highlights: [
-          "✓ Comfortable morning bicycle & tuk-tuk heritage tours",
-          "✓ Sunrise excursions to Sigiriya & Dambulla Cave Temple",
-          "✓ Calm lake evenings & traditional village lunches"
-        ],
-        img: "https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&fit=crop&w=900&q=80",
-        particle: "particle-petal",
-        booking: "Cultural Season Ancient City & Sigiriya Tour"
-      },
-      monsoon: {
-        bg: "from-slate-950 via-sky-950 to-emerald-950",
-        badge: "Emerald Green Season • Refreshing Showers (24°C – 28°C)",
-        title: "Misty Reservoirs, Migratory Birds & Quiet Temples",
-        desc: "Inter-monsoon rains turn Polonnaruwa’s forests and ancient tanks vibrant emerald, attracting migratory birds and offering peaceful, crowd-free temple visits.",
-        highlights: [
-          "✓ Peaceful, crowd-free photography at Ancient City ruins",
-          "✓ Overflowing ancient reservoirs & lush green landscapes",
-          "✓ Cozy lakeside A/C stays & private A/C vehicle tours"
-        ],
-        img: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        particle: "particle-rain",
-        booking: "Emerald Season Polonnaruwa Stay & Private Tour"
-      }
-    };
-
-    let activeSeasonKey = "gathering";
-
-    function spawnParticles(className) {
-      const container = document.getElementById("seasonParticles");
-      container.innerHTML = "";
-      const count = className === "particle-rain" ? 45 : 22;
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement("span");
-        el.className = className;
-        el.style.left = Math.random() * 100 + "%";
-        el.style.animationDuration = (className === "particle-rain" ? (0.8 + Math.random() * 0.7) : (4 + Math.random() * 5)) + "s";
-        el.style.animationDelay = (Math.random() * 4) + "s";
-        container.appendChild(el);
-      }
-    }
-
-    function setSeason(key) {
-      activeSeasonKey = key;
-      const data = seasonData[key];
-      const section = document.getElementById("seasons");
-      section.className = `relative overflow-hidden py-16 sm:py-20 px-4 sm:px-6 transition-colors duration-700 bg-gradient-to-br ${data.bg} text-white`;
-
-      document.getElementById("seasonBadge").textContent = data.badge;
-      document.getElementById("seasonTitle").textContent = data.title;
-      document.getElementById("seasonDesc").textContent = data.desc;
-      document.getElementById("seasonImg").src = data.img;
-      document.getElementById("seasonHighlights").innerHTML = data.highlights.map(item => `<li>${item}</li>`).join("");
-
-      document.querySelectorAll(".season-tab").forEach(tab => {
-        tab.classList.remove("bg-amber-500", "text-slate-950", "shadow-lg");
-        tab.classList.add("bg-white/10", "text-white");
-      });
-      const activeTab = document.getElementById(`tab-${key}`);
-      activeTab.classList.remove("bg-white/10", "text-white");
-      activeTab.classList.add("bg-amber-500", "text-slate-950", "shadow-lg");
-
-      spawnParticles(data.particle);
-    }
-
-    function bookCurrentSeason() {
-      openBooking(seasonData[activeSeasonKey].booking);
-    }
-
-    const month = new Date().getMonth() + 1;
-    if (month >= 5 && month <= 9) setSeason("gathering");
-    else if (month === 10 || month === 11) setSeason("monsoon");
-    else setSeason("cultural");
-
-    function filterPackages(category, btnEl) {
-      document.querySelectorAll(".pkg-card").forEach(card => {
-        card.style.display = (category === "all" || card.dataset.category === category) ? "flex" : "none";
-      });
-      document.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.classList.remove("bg-emerald-700", "text-white");
-        btn.classList.add("bg-slate-100", "text-slate-700");
-      });
-      btnEl.classList.remove("bg-slate-100", "text-slate-700");
-      btnEl.classList.add("bg-emerald-700", "text-white");
-    }
-
-    function openBooking(serviceName) {
-      document.getElementById("serviceInput").value = serviceName;
-      document.getElementById("bookingModal").classList.remove("hidden");
-    }
-    function closeBooking() {
-      document.getElementById("bookingModal").classList.add("hidden");
-    }
-    function sendWhatsApp(e) {
-      e.preventDefault();
-      const service = document.getElementById("serviceInput").value;
-      const name = document.getElementById("nameInput").value;
-      const date = document.getElementById("dateInput").value;
-      const guests = document.getElementById("guestsInput").value;
-      const notes = document.getElementById("notesInput").value || "None";
-
-      const msg = `Hello Tusk & Temple Trails!%0A` +
-                  `*Service:* ${encodeURIComponent(service)}%0A` +
-                  `*Name:* ${encodeURIComponent(name)}%0A` +
-                  `*Date:* ${encodeURIComponent(date)}%0A` +
-                  `*Guests:* ${encodeURIComponent(guests)}%0A` +
-                  `*Notes:* ${encodeURIComponent(notes)}`;
-
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
-      closeBooking();
-    }
-  </script>
-</body>
-</html>
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-500 cursor-pointer transition bg
