@@ -19,174 +19,79 @@
       background-size: cover;
       background-position: center;
       opacity: 0;
-      transform: scale(1.06);
-      transition: opacity 1.4s ease-in-out, transform 6s ease-out;
+      transform: scale(1.05);
+      transition: opacity 1.2s ease-in-out, transform 6s ease-out;
     }
     .hero-slide.active {
       opacity: 1;
       transform: scale(1);
     }
 
-    /* Seasonal Particle Animations */
-    @keyframes floatUp {
-      0% { transform: translateY(100%) translateX(0) rotate(0deg); opacity: 0; }
-      20% { opacity: 0.85; }
-      80% { opacity: 0.85; }
-      100% { transform: translateY(-20vh) translateX(25px) rotate(360deg); opacity: 0; }
+    /* Center New Year 2027 Splash Overlay */
+    @keyframes nyZoomInOut {
+      0% { transform: scale(0.4); opacity: 0; }
+      25% { transform: scale(1.06); opacity: 1; }
+      40% { transform: scale(1); opacity: 1; }
+      80% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.25); opacity: 0; }
     }
-    @keyframes rainDrop {
-      0% { transform: translateY(-20px); opacity: 0; }
-      30% { opacity: 0.65; }
-      100% { transform: translateY(420px); opacity: 0; }
+    .ny-text-anim {
+      animation: nyZoomInOut 4.2s ease-in-out forwards;
     }
-    .particle-sun {
-      position: absolute;
-      bottom: -10px;
-      width: 7px;
-      height: 7px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, #fde68a 0%, #f59e0b 100%);
-      box-shadow: 0 0 10px #fbbf24;
-      animation: floatUp linear infinite;
+    #nySplash {
+      transition: opacity 0.9s ease-out, visibility 0.9s ease-out;
     }
-    .particle-petal {
-      position: absolute;
-      bottom: -10px;
-      width: 10px;
-      height: 6px;
-      border-radius: 50% 0 50% 0;
-      background: linear-gradient(135deg, #fef08a, #f97316);
-      animation: floatUp linear infinite;
-    }
-    .particle-rain {
-      position: absolute;
-      top: -20px;
-      width: 2px;
-      height: 18px;
-      background: linear-gradient(to bottom, transparent, #7dd3fc);
-      animation: rainDrop linear infinite;
+    #nySplash.hide-splash {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
 
-    /* Snowfall Animation */
-    @keyframes snowFall {
+    /* Continuous Snow-like New Year Confetti / Sparkle Fall */
+    @keyframes confettiFall {
       0% { transform: translate3d(0, -15px, 0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.92; }
-      85% { opacity: 0.92; }
-      100% { transform: translate3d(45px, 105vh, 0) rotate(360deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translate3d(42px, 105vh, 0) rotate(360deg); opacity: 0; }
     }
-    .snowflake {
+    .confetti-piece {
       position: fixed;
       top: -20px;
-      border-radius: 9999px;
-      background: #ffffff;
-      box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
       pointer-events: none;
       z-index: 45;
-      animation: snowFall linear infinite;
+      border-radius: 2px;
+      animation: confettiFall linear infinite;
     }
-
-    /* Flying Santa Sleigh + Reindeer Patrol (Left <-> Right) */
-    @keyframes sleighFly {
-      0% { left: -230px; transform: translateY(0px) scaleX(1); }
-      22% { transform: translateY(-14px) scaleX(1); }
-      46% { left: calc(100vw + 20px); transform: translateY(0px) scaleX(1); }
-      50% { left: calc(100vw + 20px); transform: translateY(0px) scaleX(-1); }
-      72% { transform: translateY(-14px) scaleX(-1); }
-      96% { left: -230px; transform: translateY(0px) scaleX(-1); }
-      100% { left: -230px; transform: translateY(0px) scaleX(1); }
-    }
-    @keyframes legGallopFront {
-      0%, 100% { transform: rotate(-18deg); }
-      50% { transform: rotate(22deg); }
-    }
-    @keyframes legGallopBack {
-      0%, 100% { transform: rotate(22deg); }
-      50% { transform: rotate(-18deg); }
-    }
-    @keyframes magicSparkle {
-      0%, 100% { opacity: 0.25; transform: scale(0.8); }
-      50% { opacity: 1; transform: scale(1.25); }
-    }
-    .santa-sleigh-wrap {
-      position: fixed;
-      bottom: 18px;
-      left: -230px;
-      z-index: 46;
-      cursor: pointer;
-      user-select: none;
-      animation: sleighFly 22s linear infinite;
-      filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.35));
-    }
-    .santa-sleigh-wrap:hover { animation-play-state: paused; }
-    .reindeer-leg-f { transform-origin: 168px 54px; animation: legGallopFront 0.45s ease-in-out infinite; }
-    .reindeer-leg-b { transform-origin: 146px 54px; animation: legGallopBack 0.45s ease-in-out infinite; }
-    .sleigh-star { animation: magicSparkle 1.2s ease-in-out infinite; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
 
-  <!-- Snowfall Container -->
-  <div id="snowLayer" aria-hidden="true"></div>
+  <!-- Continuous New Year Confetti / Sparkle Fall Layer -->
+  <div id="confettiLayer" aria-hidden="true"></div>
 
-  <!-- Flying Santa Claus with Sleigh, Gift Bag & Reindeer -->
-  <div id="santaSleigh" class="santa-sleigh-wrap" onclick="santaGreeting()" title="Click Santa's Sleigh for a Holiday Surprise!">
-    <svg width="220" height="84" viewBox="0 0 220 84" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle class="sleigh-star" cx="12" cy="48" r="2.5" fill="#FDE047"/>
-      <circle class="sleigh-star" cx="24" cy="36" r="2" fill="#FFFFFF" style="animation-delay: 0.3s"/>
-      <circle class="sleigh-star" cx="18" cy="60" r="2" fill="#FACC15" style="animation-delay: 0.6s"/>
-      <!-- Gift Bag & Boxes -->
-      <path d="M36 46C33 34 42 26 53 28C63 29 67 38 64 48H36Z" fill="#15803D"/>
-      <rect x="40" y="21" width="11" height="10" rx="1.5" fill="#3B82F6"/>
-      <rect x="44.5" y="21" width="2" height="10" fill="#FDE047"/>
-      <rect x="52" y="24" width="9" height="9" rx="1.5" fill="#A855F7"/>
-      <rect x="55.5" y="24" width="2" height="9" fill="#FFFFFF"/>
-      <!-- Santa Claus -->
-      <path d="M62 48C62 39 68 35 76 35C84 35 89 40 89 48H62Z" fill="#DC2626"/>
-      <rect x="63" y="43" width="25" height="3" fill="#1E293B"/>
-      <rect x="73" y="42.5" width="4.5" height="4" rx="0.8" fill="#FACC15"/>
-      <circle cx="76" cy="27" r="7.5" fill="#FDBA74"/>
-      <path d="M68 29C68 36 72 39 76.5 39C81 39 84.5 36 84.5 29C81.5 30.5 79 30 76.5 30C74 30 71 30.5 68 29Z" fill="#FFFFFF"/>
-      <circle cx="79" cy="26" r="1.1" fill="#1E293B"/>
-      <circle cx="81.5" cy="27.5" r="1.4" fill="#F87171"/>
-      <path d="M68 22C70 14 78 11 84 15C86 16.5 87 19 87 22H68Z" fill="#DC2626"/>
-      <rect x="67" y="20.5" width="21" height="3.8" rx="1.9" fill="#FFFFFF"/>
-      <circle cx="65.5" cy="20" r="3" fill="#FFFFFF"/>
-      <path d="M82 38L96 33" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="97" cy="33" r="2.8" fill="#FFFFFF"/>
-      <!-- Red & Gold Sleigh -->
-      <path d="M30 46H95C99 46 102 49 101 53L96 63C95 65 92 66 89 66H40C35 66 31 62 30 57V46Z" fill="#B91C1C"/>
-      <path d="M30 46H97" stroke="#FACC15" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M26 72H102C107 72 111 68 110 64" stroke="#FACC15" stroke-width="2.8" stroke-linecap="round"/>
-      <line x1="46" y1="66" x2="46" y2="72" stroke="#FACC15" stroke-width="2.5"/>
-      <line x1="82" y1="66" x2="82" y2="72" stroke="#FACC15" stroke-width="2.5"/>
-      <!-- Reins -->
-      <path d="M97 33C115 39 135 41 168 35" stroke="#FDE047" stroke-width="1.5" stroke-dasharray="3 2"/>
-      <!-- Reindeer -->
-      <g class="reindeer-leg-b">
-        <line x1="146" y1="54" x2="140" y2="69" stroke="#92400E" stroke-width="3.2" stroke-linecap="round"/>
-        <line x1="150" y1="54" x2="147" y2="70" stroke="#78350F" stroke-width="3.2" stroke-linecap="round"/>
-      </g>
-      <g class="reindeer-leg-f">
-        <line x1="168" y1="54" x2="174" y2="69" stroke="#92400E" stroke-width="3.2" stroke-linecap="round"/>
-        <line x1="164" y1="54" x2="168" y2="70" stroke="#78350F" stroke-width="3.2" stroke-linecap="round"/>
-      </g>
-      <ellipse cx="157" cy="49" rx="15" ry="8" fill="#B45309"/>
-      <circle cx="141" cy="46" r="3" fill="#FEF3C7"/>
-      <path d="M166 42L169 55" stroke="#DC2626" stroke-width="3"/>
-      <circle cx="168" cy="55" r="2" fill="#FACC15"/>
-      <path d="M167 45L173 33" stroke="#B45309" stroke-width="7" stroke-linecap="round"/>
-      <ellipse cx="177" cy="31" rx="7.5" ry="5.5" fill="#B45309"/>
-      <circle cx="185" cy="31" r="2.6" fill="#EF4444"/>
-      <circle cx="177" cy="29.5" r="1.2" fill="#1E293B"/>
-      <path d="M174 26L171 17M171 21L167 19M177 26L179 16M178 20L183 18" stroke="#FDE68A" stroke-width="1.8" stroke-linecap="round"/>
-    </svg>
+  <!-- Full-Screen Center Happy New Year 2027 Splash with Fireworks -->
+  <div id="nySplash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950/92 backdrop-blur-sm overflow-hidden">
+    <canvas id="fireworksCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+    <div class="relative z-10 text-center px-6 ny-text-anim select-none">
+      <div class="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-500 drop-shadow-[0_0_25px_rgba(250,204,21,0.55)]">
+        2027
+      </div>
+      <div class="text-xl sm:text-3xl font-extrabold text-white mt-2 tracking-wide">
+        ✨ Happy New Year! ✨
+      </div>
+      <p class="text-amber-200/90 text-xs sm:text-sm mt-2 uppercase tracking-widest font-semibold">
+        Welcome to Tusk & Temple Trails
+      </p>
+    </div>
   </div>
 
   <!-- Navbar -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2.5">
-        <span class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">T</span>
+        <img src="logo.png" alt="Tusk & Temple Trails Logo" class="w-10 h-10 rounded-xl object-cover border border-slate-200 shadow-sm bg-emerald-700"
+             onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';" />
+        <span id="logoFallback" style="display:none;" class="w-10 h-10 rounded-xl bg-emerald-700 text-white items-center justify-center font-extrabold text-lg shadow-sm">T</span>
         <div>
           <span class="font-extrabold text-slate-900 tracking-tight block leading-none">Tusk & Temple Trails</span>
           <span class="text-[11px] font-medium text-emerald-700 tracking-wider uppercase">Polonnaruwa • Sri Lanka</span>
@@ -196,9 +101,9 @@
       <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-600">
         <a href="#services" class="hover:text-emerald-700 transition">Services</a>
         <a href="#customize" class="text-emerald-700 font-bold hover:text-emerald-800 transition">Customize Trip</a>
-        <a href="#seasons" class="hover:text-emerald-700 transition">Seasons</a>
         <a href="#destinations" class="hover:text-emerald-700 transition">Destinations</a>
         <a href="#packages" class="hover:text-emerald-700 transition">Packages</a>
+        <a href="#essentials" class="hover:text-emerald-700 transition">Essentials</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
@@ -220,40 +125,39 @@
     <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-2 text-sm font-semibold">
       <a href="#services" class="block py-1.5 text-slate-700">Services</a>
       <a href="#customize" class="block py-1.5 text-emerald-700 font-bold">Customize Your Trip</a>
-      <a href="#seasons" class="block py-1.5 text-slate-700">Seasonal Guide</a>
       <a href="#destinations" class="block py-1.5 text-slate-700">Places We Visit</a>
       <a href="#packages" class="block py-1.5 text-slate-700">Packages</a>
       <a href="#essentials" class="block py-1.5 text-slate-700">Travel Essentials</a>
     </div>
   </header>
 
-  <!-- Hero Section with 5-Second Auto Slideshow (Real Sri Lanka Photos) -->
-  <section class="relative overflow-hidden text-white py-20 sm:py-28 px-4 min-h-[560px] flex items-center">
+  <!-- Hero Section with 5-Second Auto Slideshow -->
+  <section class="relative overflow-hidden text-white py-24 sm:py-32 px-4 min-h-[540px] flex items-center">
     <div id="heroSlides">
-      <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&fit=crop&w=1920&q=80');"></div>
-      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1619120238346-978e07731e77?auto=format&fit=crop&w=1920&q=80');"></div>
-      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1612862862126-865765df2ded?auto=format&fit=crop&w=1920&q=80');"></div>
-      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1920&q=80');"></div>
+      <div class="hero-slide active" style="background-image: url('ancient.JPG');"></div>
+      <div class="hero-slide" style="background-image: url('park.JPG');"></div>
+      <div class="hero-slide" style="background-image: url('lake.WEBP');"></div>
+      <div class="hero-slide" style="background-image: url('safari.JPG');"></div>
     </div>
     <div class="absolute inset-0 bg-gradient-to-b from-slate-950/65 via-slate-900/60 to-slate-950/90"></div>
 
-    <div class="relative z-10 max-w-5xl mx-auto text-center w-full">
-      <span id="slideCaption" class="inline-block bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-5 transition-all">
+    <div class="relative z-10 max-w-4xl mx-auto text-center w-full">
+      <span id="slideCaption" class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
         Ancient Kingdom of Polonnaruwa • Sri Lanka
       </span>
       <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-5">
         Discover Polonnaruwa’s Wild Safaris, Ancient Ruins & Comfort Stays
       </h1>
-      <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+      <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto mb-9 leading-relaxed">
         Private airport transfers, Minneriya & Kaudulla 4x4 elephant safaris, clean local rooms, and travel essentials—guided by Polonnaruwa locals.
       </p>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-        <a href="#customize" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition">
+        <a href="#customize" class="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-7 py-3.5 rounded-xl shadow-lg transition">
           Customize My Trip →
         </a>
         <a href="https://www.facebook.com/share/1Q3cEQKKhN/" target="_blank" rel="noopener noreferrer"
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#1877F2]/90 hover:bg-[#1877F2] text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg transition">
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#1877F2] hover:bg-[#166FE5] text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg transition">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
           Follow Us on Facebook
         </a>
@@ -261,10 +165,10 @@
 
       <!-- Slide Dots -->
       <div class="flex items-center justify-center gap-2 mt-8">
-        <button onclick="goToSlide(0)" class="slide-dot w-6 h-2 rounded-full bg-emerald-400 transition-all" aria-label="Slide 1"></button>
-        <button onclick="goToSlide(1)" class="slide-dot w-2 h-2 rounded-full bg-white/40 transition-all" aria-label="Slide 2"></button>
-        <button onclick="goToSlide(2)" class="slide-dot w-2 h-2 rounded-full bg-white/40 transition-all" aria-label="Slide 3"></button>
-        <button onclick="goToSlide(3)" class="slide-dot w-2 h-2 rounded-full bg-white/40 transition-all" aria-label="Slide 4"></button>
+        <button type="button" onclick="goToSlide(0)" class="slide-dot w-6 h-2 rounded-full bg-amber-400 transition-all" aria-label="Slide 1"></button>
+        <button type="button" onclick="goToSlide(1)" class="slide-dot w-2 h-2 rounded-full bg-white/40 transition-all" aria-label="Slide 2"></button>
+        <button type="button" onclick="goToSlide(2)" class="slide-dot w-2 h-2 rounded-full bg-white/40 transition-all" aria-label="Slide 3"></button>
+        <button type="button" onclick="goToSlide(3)" class="slide-dot w-2 h-2 rounded-full bg-white/40 transition-all" aria-label="Slide 4"></button>
       </div>
     </div>
   </section>
@@ -323,7 +227,7 @@
     </div>
   </section>
 
-  <!-- NEW: Custom Trip Builder Section -->
+  <!-- Custom Trip Builder Section -->
   <section id="customize" class="bg-emerald-50/70 border-y border-emerald-200/80 py-16 sm:py-20 px-4 sm:px-6">
     <div class="max-w-5xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-10">
@@ -331,11 +235,10 @@
           Tailor-Made Sri Lanka Itinerary
         </span>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-2">Customize Your Polonnaruwa Trip</h2>
-        <p class="text-slate-600 text-sm sm:text-base">Tick everything you need below—safaris, transport, rooms, or essentials—and send your custom plan directly to our WhatsApp desk for an instant quote.</p>
+        <p class="text-slate-600 text-sm sm:text-base">Tick everything you need below and send your custom plan directly to our WhatsApp desk for an instant quote.</p>
       </div>
 
       <form onsubmit="sendCustomTrip(event)" class="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-10 space-y-8">
-        <!-- Step 1: Select Activities & Services -->
         <div>
           <label class="block text-sm font-extrabold text-slate-900 uppercase tracking-wide mb-3">
             1. Choose Services & Experiences (Select all that apply)
@@ -391,7 +294,6 @@
           </div>
         </div>
 
-        <!-- Step 2: Vehicle & Stay Preferences -->
         <div class="grid sm:grid-cols-3 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">2. Preferred Transport</label>
@@ -420,7 +322,6 @@
           </div>
         </div>
 
-        <!-- Step 3: Traveler Info -->
         <div class="grid sm:grid-cols-3 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-600 uppercase mb-1.5">Your Name</label>
@@ -446,57 +347,7 @@
     </div>
   </section>
 
-  <!-- Interactive Seasonal Experience Section -->
-  <section id="seasons" class="relative overflow-hidden py-16 sm:py-20 px-4 sm:px-6 transition-colors duration-700 bg-gradient-to-br from-amber-950 via-stone-900 to-emerald-950 text-white">
-    <div id="seasonParticles" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
-
-    <div class="relative z-10 max-w-6xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Seasonal Travel Guide</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold mt-2 mb-3">Polonnaruwa Through the Seasons</h2>
-        <p class="text-slate-300 text-sm sm:text-base">Switch seasons below to see what makes each time of year magical in Sri Lanka’s Cultural Triangle.</p>
-      </div>
-
-      <div class="flex flex-wrap justify-center gap-3 mb-10">
-        <button onclick="setSeason('gathering')" id="tab-gathering" class="season-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 shadow-lg transition">
-          ☀️ Dry & Elephant Gathering (May – Sep)
-        </button>
-        <button onclick="setSeason('cultural')" id="tab-cultural" class="season-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition">
-          🏛️ Cultural & Breeze Season (Dec – Apr)
-        </button>
-        <button onclick="setSeason('monsoon')" id="tab-monsoon" class="season-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition">
-          🌧️ Emerald Lakes & Rain Season (Oct – Nov)
-        </button>
-      </div>
-
-      <div id="seasonCard" class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-7 space-y-4">
-          <div class="inline-flex items-center gap-2 bg-amber-400/20 text-amber-200 text-xs font-bold px-3 py-1 rounded-full" id="seasonBadge">
-            Peak Wildlife Season • Sunny & Dry (28°C – 34°C)
-          </div>
-          <h3 class="text-2xl sm:text-3xl font-extrabold" id="seasonTitle">The Great Elephant Gathering at Minneriya & Kaudulla</h3>
-          <p class="text-slate-200 text-sm sm:text-base leading-relaxed" id="seasonDesc">
-            As dry-zone waters recede, 300+ wild Sri Lankan elephants gather on the open grasslands of Minneriya and Kaudulla—one of Asia’s greatest wildlife spectacles.
-          </p>
-          <ul class="space-y-2 text-sm text-amber-100" id="seasonHighlights">
-            <li>✓ Prime afternoon 4x4 jeep safaris (2:30 PM – 6:00 PM)</li>
-            <li>✓ Golden sunset views over Parakrama Samudraya</li>
-            <li>✓ Clear skies for Sigiriya & Pidurangala climbs</li>
-          </ul>
-          <div class="pt-2">
-            <button onclick="bookCurrentSeason()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-6 py-3 rounded-xl text-sm transition">
-              Book This Season’s Experience →
-            </button>
-          </div>
-        </div>
-        <div class="md:col-span-5">
-          <img id="seasonImg" src="https://images.unsplash.com/photo-1619120238346-978e07731e77?auto=format&fit=crop&w=900&q=80" alt="Sri Lanka Seasonal Highlight" class="w-full h-64 sm:h-72 object-cover rounded-2xl shadow-xl border border-white/20">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Destinations / Places Our Agency Covers -->
+  <!-- Iconic Places (Exact Local Filenames) -->
   <section id="destinations" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
     <div class="text-center max-w-2xl mx-auto mb-12">
       <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Where We Take You</span>
@@ -504,66 +355,59 @@
       <p class="text-slate-600 text-sm sm:text-base">Every tour includes local storytelling, flexible stops, and door-to-door transport from your Polonnaruwa stay.</p>
     </div>
 
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col sm:flex-row">
-        <img src="https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&fit=crop&w=700&q=80" alt="Polonnaruwa Ancient City Sri Lanka" class="sm:w-48 h-48 sm:h-auto object-cover">
-        <div class="p-5 flex flex-col justify-between">
-          <div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Polonnaruwa Ancient City -> ancient.JPG -->
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+        <div>
+          <img src="ancient.JPG" alt="Polonnaruwa Ancient City" class="w-full h-52 object-cover bg-slate-100">
+          <div class="p-5">
             <span class="text-[11px] font-bold uppercase text-emerald-700">UNESCO World Heritage • 5 Mins Away</span>
             <h3 class="text-lg font-bold text-slate-900 mt-1">Polonnaruwa Ancient City & Gal Vihara</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
               Cycle or ride through 12th-century royal palaces, the Sacred Quadrangle (Vatadage), Rankoth Vehera, and the famous rock-carved Buddha statues of Gal Vihara.
             </p>
           </div>
-          <button onclick="openBooking('Guided Polonnaruwa Ancient City Tour')" class="mt-4 self-start text-xs font-bold text-emerald-700 hover:text-emerald-900">
+        </div>
+        <div class="px-5 pb-5">
+          <button onclick="openBooking('Guided Polonnaruwa Ancient City Tour')" class="text-xs font-bold text-emerald-700 hover:text-emerald-900">
             Arrange Tour & Bicycle/Tuk-Tuk →
           </button>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col sm:flex-row">
-        <img src="https://images.unsplash.com/photo-1619120238346-978e07731e77?auto=format&fit=crop&w=700&q=80" alt="Minneriya Elephants Sri Lanka" class="sm:w-48 h-48 sm:h-auto object-cover">
-        <div class="p-5 flex flex-col justify-between">
-          <div>
+      <!-- Minneriya & Kaudulla -> park.JPG -->
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+        <div>
+          <img src="park.JPG" alt="Minneriya & Kaudulla National Parks" class="w-full h-52 object-cover bg-slate-100">
+          <div class="p-5">
             <span class="text-[11px] font-bold uppercase text-amber-700">Wildlife Safari • 25–35 Mins Away</span>
             <h3 class="text-lg font-bold text-slate-900 mt-1">Minneriya & Kaudulla National Parks</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
               Spot massive Sri Lankan elephant herds, spotted deer, peacocks, crocodiles, and endemic birds on a private 4x4 safari jeep tailored to where herds are active.
             </p>
           </div>
-          <button onclick="openBooking('Minneriya / Kaudulla 4x4 Jeep Safari')" class="mt-4 self-start text-xs font-bold text-emerald-700 hover:text-emerald-900">
+        </div>
+        <div class="px-5 pb-5">
+          <button onclick="openBooking('Minneriya / Kaudulla 4x4 Jeep Safari')" class="text-xs font-bold text-emerald-700 hover:text-emerald-900">
             Book Private Jeep Safari →
           </button>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col sm:flex-row">
-        <img src="https://images.unsplash.com/photo-1612862862126-865765df2ded?auto=format&fit=crop&w=700&q=80" alt="Sigiriya Lion Rock Sri Lanka" class="sm:w-48 h-48 sm:h-auto object-cover">
-        <div class="p-5 flex flex-col justify-between">
-          <div>
-            <span class="text-[11px] font-bold uppercase text-sky-700">Day Excursion • 55 Mins Away</span>
-            <h3 class="text-lg font-bold text-slate-900 mt-1">Sigiriya Lion Rock & Pidurangala</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              Early-morning sunrise transfers from Polonnaruwa to climb Sigiriya Fortress or Pidurangala Rock, plus optional Dambulla Cave Temple stop on the way.
-            </p>
-          </div>
-          <button onclick="openBooking('Sigiriya & Pidurangala Day Transfer')" class="mt-4 self-start text-xs font-bold text-emerald-700 hover:text-emerald-900">
-            Book Day Trip Transport →
-          </button>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col sm:flex-row">
-        <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=700&q=80" alt="Parakrama Samudraya & Sri Lanka Greenery" class="sm:w-48 h-48 sm:h-auto object-cover">
-        <div class="p-5 flex flex-col justify-between">
-          <div>
+      <!-- Parakrama Samudraya Lake -> lake.WEBP -->
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+        <div>
+          <img src="lake.WEBP" alt="Parakrama Samudraya Lake" class="w-full h-52 object-cover bg-slate-100">
+          <div class="p-5">
             <span class="text-[11px] font-bold uppercase text-purple-700">Local Hidden Gem • Polonnaruwa</span>
             <h3 class="text-lg font-bold text-slate-900 mt-1">Parakrama Samudraya & Village Trails</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
               Evening lakeside walks along King Parakramabahu’s 12th-century reservoir, paddy field cycling paths, and authentic Sri Lankan village home-cooked lunches.
             </p>
           </div>
-          <button onclick="openBooking('Parakrama Samudraya & Village Experience')" class="mt-4 self-start text-xs font-bold text-emerald-700 hover:text-emerald-900">
+        </div>
+        <div class="px-5 pb-5">
+          <button onclick="openBooking('Parakrama Samudraya & Village Experience')" class="text-xs font-bold text-emerald-700 hover:text-emerald-900">
             Explore Local Village Tour →
           </button>
         </div>
@@ -571,7 +415,7 @@
     </div>
   </section>
 
-  <!-- Popular Packages with Filter -->
+  <!-- Popular Packages (Exact Local Filenames) -->
   <section id="packages" class="bg-white border-y border-slate-200 py-16 sm:py-20 px-4 sm:px-6">
     <div class="max-w-6xl mx-auto">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -588,9 +432,10 @@
       </div>
 
       <div class="grid md:grid-cols-3 gap-6" id="packageGrid">
+        <!-- $45 Safari Package -> safari.JPG -->
         <div class="pkg-card rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col justify-between" data-category="safari">
           <div>
-            <img src="https://images.unsplash.com/photo-1619120238346-978e07731e77?auto=format&fit=crop&w=800&q=80" alt="Minneriya Elephant Safari Sri Lanka" class="w-full h-48 object-cover">
+            <img src="safari.JPG" alt="Minneriya Elephant Safari $45 Package" class="w-full h-48 object-cover bg-slate-100">
             <div class="p-6">
               <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-1 rounded-md">Half-Day Safari</span>
               <h3 class="text-lg font-bold text-slate-900 mt-3 mb-2">Minneriya / Kaudulla Elephant Safari</h3>
@@ -606,9 +451,10 @@
           </div>
         </div>
 
+        <!-- Ancient City Tuk Tuk Package -> tuktuk.JPG -->
         <div class="pkg-card rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col justify-between" data-category="tour">
           <div>
-            <img src="https://images.unsplash.com/photo-1612862862126-865765df2ded?auto=format&fit=crop&w=800&q=80" alt="Polonnaruwa and Sigiriya Tour Sri Lanka" class="w-full h-48 object-cover">
+            <img src="tuktuk.JPG" alt="Ancient City Tuk Tuk Tour" class="w-full h-48 object-cover bg-slate-100">
             <div class="p-6">
               <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-1 rounded-md">Heritage & Transport</span>
               <h3 class="text-lg font-bold text-slate-900 mt-3 mb-2">Ancient City Tuk-Tuk / Car Tour + Sigiriya</h3>
@@ -624,9 +470,10 @@
           </div>
         </div>
 
+        <!-- Samudraya Lake View Room -> lake view.WEBP -->
         <div class="pkg-card rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col justify-between" data-category="stay">
           <div>
-            <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=800&q=80" alt="Polonnaruwa Tropical Stay Sri Lanka" class="w-full h-48 object-cover">
+            <img src="lake%20view.WEBP" alt="Samudraya Lake View Room" class="w-full h-48 object-cover bg-slate-100">
             <div class="p-6">
               <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-md">Room & Breakfast</span>
               <h3 class="text-lg font-bold text-slate-900 mt-3 mb-2">Lakeview Garden A/C Double Room</h3>
@@ -649,7 +496,7 @@
   <section id="essentials" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
     <div class="bg-emerald-900 text-white rounded-3xl p-8 sm:p-12 grid md:grid-cols-2 gap-8 items-center">
       <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-emerald-300">Ready Upon Arrival</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Ready Upon Arrival</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold mt-2 mb-4">Polonnaruwa Travel Essentials</h2>
         <p class="text-emerald-100 text-sm sm:text-base leading-relaxed mb-6">
           Need bicycles, a local tourist SIM, or white temple attire before visiting the ruins? We deliver straight to your stay.
@@ -688,12 +535,12 @@
       </div>
     </div>
     <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-slate-800 text-xs text-slate-500 flex flex-col sm:flex-row gap-2 justify-between">
-      <span>© 2026 Tusk & Temple Trails Polonnaruwa.</span>
-      <span>Transport • Wildlife Safaris • Rooms • Travel Essentials</span>
+      <span>© Tusk & Temple Trails Polonnaruwa.</span>
+      <span>Transport • Safaris • Rooms • Essentials</span>
     </div>
   </footer>
 
-  <!-- Instant WhatsApp Booking Modal (For Quick Single-Item Bookings) -->
+  <!-- Instant WhatsApp Booking Modal -->
   <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
@@ -737,26 +584,100 @@
       document.getElementById("mobileMenu").classList.toggle("hidden");
     });
 
-    // Snowfall Generator
-    (function initSnowfall() {
-      const snowLayer = document.getElementById("snowLayer");
-      for (let i = 0; i < 36; i++) {
-        const flake = document.createElement("span");
-        flake.className = "snowflake";
-        const size = (3 + Math.random() * 5).toFixed(1) + "px";
-        flake.style.width = size;
-        flake.style.height = size;
-        flake.style.left = (Math.random() * 100).toFixed(2) + "%";
-        flake.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
-        flake.style.animationDuration = (6 + Math.random() * 8).toFixed(2) + "s";
-        flake.style.animationDelay = (-Math.random() * 10).toFixed(2) + "s";
-        snowLayer.appendChild(flake);
+    // Continuous Snow-like New Year Confetti / Sparkle Fall
+    (function initConfetti() {
+      const layer = document.getElementById("confettiLayer");
+      const colors = ["#FACC15", "#F59E0B", "#10B981", "#FFFFFF", "#F43F5E", "#38BDF8"];
+      for (let i = 0; i < 34; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        const size = (4 + Math.random() * 5).toFixed(1) + "px";
+        piece.style.width = size;
+        piece.style.height = (Math.random() > 0.5 ? size : (7 + Math.random() * 5).toFixed(1) + "px");
+        piece.style.borderRadius = Math.random() > 0.5 ? "9999px" : "2px";
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.boxShadow = "0 0 6px rgba(255,255,255,0.65)";
+        piece.style.left = (Math.random() * 100).toFixed(2) + "%";
+        piece.style.opacity = (0.5 + Math.random() * 0.45).toFixed(2);
+        piece.style.animationDuration = (6 + Math.random() * 8).toFixed(2) + "s";
+        piece.style.animationDelay = (-Math.random() * 12).toFixed(2) + "s";
+        layer.appendChild(piece);
       }
     })();
 
-    function santaGreeting() {
-      alert("🎅 Ho Ho Ho! Delivering holiday gifts & Polonnaruwa adventures from Tusk & Temple Trails!");
-    }
+    // Fireworks + Center 2027 Splash Animation
+    (function initNewYearSplash() {
+      const splash = document.getElementById("nySplash");
+      const canvas = document.getElementById("fireworksCanvas");
+      const ctx = canvas.getContext("2d");
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      let particles = [];
+      let running = true;
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const colors = ["#FACC15", "#F59E0B", "#34D399", "#38BDF8", "#F43F5E", "#FFFFFF", "#A78BFA"];
+
+      function launchBurst() {
+        const x = width * (0.2 + Math.random() * 0.6);
+        const y = height * (0.15 + Math.random() * 0.45);
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const count = 38;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.15;
+          const speed = 2 + Math.random() * 4.5;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color,
+            radius: 2 + Math.random() * 2.2
+          });
+        }
+      }
+
+      launchBurst();
+      launchBurst();
+      const burstTimer = setInterval(() => {
+        if (running) launchBurst();
+      }, 650);
+
+      function animate() {
+        if (!running && particles.length === 0) return;
+        ctx.clearRect(0, 0, width, height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.alpha -= 0.018;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      setTimeout(() => {
+        running = false;
+        clearInterval(burstTimer);
+        splash.classList.add("hide-splash");
+        setTimeout(() => splash.remove(), 1000);
+      }, 4300);
+    })();
 
     // Hero 5-Second Auto Slideshow
     const slides = document.querySelectorAll(".hero-slide");
@@ -764,20 +685,24 @@
     const captions = [
       "Ancient Kingdom of Polonnaruwa • Sri Lanka",
       "Minneriya & Kaudulla 4x4 Elephant Safaris",
-      "Sigiriya Lion Rock & Cultural Triangle Tours",
-      "Lush Paddy Trails & Parakrama Samudraya"
+      "Parakrama Samudraya & Lakeside Trails",
+      "Private Jeep Safaris & Cultural Tours"
     ];
     let currentSlide = 0;
 
     function goToSlide(index) {
+      if (!slides.length) return;
       slides[currentSlide].classList.remove("active");
-      dots[currentSlide].classList.remove("w-6", "bg-emerald-400");
+      dots[currentSlide].classList.remove("w-6", "bg-amber-400");
       dots[currentSlide].classList.add("w-2", "bg-white/40");
+
       currentSlide = index;
       slides[currentSlide].classList.add("active");
       dots[currentSlide].classList.remove("w-2", "bg-white/40");
-      dots[currentSlide].classList.add("w-6", "bg-emerald-400");
-      document.getElementById("slideCaption").textContent = captions[currentSlide];
+      dots[currentSlide].classList.add("w-6", "bg-amber-400");
+
+      const cap = document.getElementById("slideCaption");
+      if (cap) cap.textContent = captions[currentSlide];
     }
 
     setInterval(() => {
@@ -814,100 +739,7 @@
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
     }
 
-    // Seasonal Guide
-    const seasonData = {
-      gathering: {
-        bg: "from-amber-950 via-stone-900 to-emerald-950",
-        badge: "Peak Wildlife Season • Sunny & Dry (28°C – 34°C)",
-        title: "The Great Elephant Gathering at Minneriya & Kaudulla",
-        desc: "As dry-zone waters recede, 300+ wild Sri Lankan elephants gather on the open grasslands of Minneriya and Kaudulla—one of Asia’s greatest wildlife spectacles.",
-        highlights: [
-          "✓ Prime afternoon 4x4 jeep safaris (2:30 PM – 6:00 PM)",
-          "✓ Golden sunset views over Parakrama Samudraya",
-          "✓ Clear skies for Sigiriya & Pidurangala climbs"
-        ],
-        img: "https://images.unsplash.com/photo-1619120238346-978e07731e77?auto=format&fit=crop&w=900&q=80",
-        particle: "particle-sun",
-        booking: "Dry Season Minneriya Elephant Gathering Safari"
-      },
-      cultural: {
-        bg: "from-emerald-950 via-teal-950 to-slate-900",
-        badge: "Cultural & Breeze Season • Pleasant (24°C – 30°C)",
-        title: "Cycling the Ancient Ruins & Temple Heritage",
-        desc: "Cooler morning breezes make December to April ideal for cycling through Polonnaruwa’s 12th-century stone temples, Gal Vihara, and lush paddy fields.",
-        highlights: [
-          "✓ Comfortable morning bicycle & tuk-tuk heritage tours",
-          "✓ Sunrise excursions to Sigiriya & Dambulla Cave Temple",
-          "✓ Calm lake evenings & traditional village lunches"
-        ],
-        img: "https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&fit=crop&w=900&q=80",
-        particle: "particle-petal",
-        booking: "Cultural Season Ancient City & Sigiriya Tour"
-      },
-      monsoon: {
-        bg: "from-slate-950 via-sky-950 to-emerald-950",
-        badge: "Emerald Green Season • Refreshing Showers (24°C – 28°C)",
-        title: "Misty Reservoirs, Migratory Birds & Quiet Temples",
-        desc: "Inter-monsoon rains turn Polonnaruwa’s forests and ancient tanks vibrant emerald, attracting migratory birds and offering peaceful, crowd-free temple visits.",
-        highlights: [
-          "✓ Peaceful, crowd-free photography at Ancient City ruins",
-          "✓ Overflowing ancient reservoirs & lush green landscapes",
-          "✓ Cozy lakeside A/C stays & private A/C vehicle tours"
-        ],
-        img: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        particle: "particle-rain",
-        booking: "Emerald Season Polonnaruwa Stay & Private Tour"
-      }
-    };
-
-    let activeSeasonKey = "gathering";
-
-    function spawnParticles(className) {
-      const container = document.getElementById("seasonParticles");
-      container.innerHTML = "";
-      const count = className === "particle-rain" ? 45 : 22;
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement("span");
-        el.className = className;
-        el.style.left = Math.random() * 100 + "%";
-        el.style.animationDuration = (className === "particle-rain" ? (0.8 + Math.random() * 0.7) : (4 + Math.random() * 5)) + "s";
-        el.style.animationDelay = (Math.random() * 4) + "s";
-        container.appendChild(el);
-      }
-    }
-
-    function setSeason(key) {
-      activeSeasonKey = key;
-      const data = seasonData[key];
-      const section = document.getElementById("seasons");
-      section.className = `relative overflow-hidden py-16 sm:py-20 px-4 sm:px-6 transition-colors duration-700 bg-gradient-to-br ${data.bg} text-white`;
-
-      document.getElementById("seasonBadge").textContent = data.badge;
-      document.getElementById("seasonTitle").textContent = data.title;
-      document.getElementById("seasonDesc").textContent = data.desc;
-      document.getElementById("seasonImg").src = data.img;
-      document.getElementById("seasonHighlights").innerHTML = data.highlights.map(item => `<li>${item}</li>`).join("");
-
-      document.querySelectorAll(".season-tab").forEach(tab => {
-        tab.classList.remove("bg-amber-500", "text-slate-950", "shadow-lg");
-        tab.classList.add("bg-white/10", "text-white");
-      });
-      const activeTab = document.getElementById(`tab-${key}`);
-      activeTab.classList.remove("bg-white/10", "text-white");
-      activeTab.classList.add("bg-amber-500", "text-slate-950", "shadow-lg");
-
-      spawnParticles(data.particle);
-    }
-
-    function bookCurrentSeason() {
-      openBooking(seasonData[activeSeasonKey].booking);
-    }
-
-    const month = new Date().getMonth() + 1;
-    if (month >= 5 && month <= 9) setSeason("gathering");
-    else if (month === 10 || month === 11) setSeason("monsoon");
-    else setSeason("cultural");
-
+    // Package Filter
     function filterPackages(category, btnEl) {
       document.querySelectorAll(".pkg-card").forEach(card => {
         card.style.display = (category === "all" || card.dataset.category === category) ? "flex" : "none";
@@ -920,6 +752,7 @@
       btnEl.classList.add("bg-emerald-700", "text-white");
     }
 
+    // Quick Booking Modal
     function openBooking(serviceName) {
       document.getElementById("serviceInput").value = serviceName;
       document.getElementById("bookingModal").classList.remove("hidden");
